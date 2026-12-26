@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>PhishGuard</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="header">
+    <span>PhishGuard Protection</span>
+    <div class="header-controls">
+      <!-- Protection toggle (on/off switch) -->
+      <label class="toggle-switch" id="protection-toggle" title="Toggle scanning">
+        <input type="checkbox" id="protection-enabled" checked>
+        <span class="toggle-slider"></span>
+      </label>
+      <div class="settings-btn" id="settings-toggle">⚙️</div>
+    </div>
+  </div>
+
+  <div id="settings-panel" class="hidden">
+    <label>API URL:</label>
+    <input type="text" id="api-url" placeholder="http://localhost:8000">
+    <button id="save-settings">Save Settings</button>
+  </div>
+
+  <!-- Offline fallback banner -->
+  <div id="offline-banner" class="offline-banner hidden">
+    ⚠️ API unreachable — scanning disabled
+  </div>
+
+  <!-- Protection disabled banner -->
+  <div id="disabled-banner" class="disabled-banner hidden">
+    🛡️ Protection is turned off
+  </div>
+
+  <!-- Manual URL scan input -->
+  <div class="manual-scan-section">
+    <div class="manual-scan-row">
+      <input type="text" id="manual-url" placeholder="Paste a URL to scan…">
+      <button id="manual-scan-btn" title="Scan URL">🔍</button>
+    </div>
+  </div>
+
+  <div class="main-content">
+    <div id="loading" class="state-panel">
+      <div class="spinner"></div>
+      <p>Scanning current page...</p>
+    </div>
+
+    <div id="result" class="state-panel hidden">
+      <div id="verdictValue" style="font-size: 24px; font-weight: 700; margin-top: 4px;">Analyzing...</div>
+      
+      <div class="badge-container">
+        <span id="tier-badge" class="badge"></span>
+      </div>
+
+      <div class="confidence-container">
+        <div class="confidence-label">
+          <span>Confidence</span>
+          <span id="confidence-pct"></span>
+        </div>
+        <div class="progress-bar">
+          <div id="confidence-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- Recent scan history (last 3 verdict dots) -->
+      <div id="history-section" class="history-section hidden">
+        <div class="history-label">Recent Scans</div>
+        <div id="history-dots" class="history-dots"></div>
+      </div>
+
+      <!-- Action buttons row -->
+      <div class="action-buttons">
+        <button id="explain-btn" class="action-btn" title="Explain why this verdict was given">💡 Explain Why</button>
+      </div>
+
+      <!-- Explain panel (hidden by default) -->
+      <div id="explain-panel" class="explain-panel hidden">
+        <div class="explain-header">Analysis Explanation</div>
+        <div id="explain-content" class="explain-content">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- File scan / attachment upload -->
+      <div class="file-scan-section">
+        <label class="file-upload-label" for="file-upload-input">
+          📎 Scan a File
+        </label>
+        <input type="file" id="file-upload-input" class="hidden">
+        <div id="file-scan-result" class="file-scan-result hidden"></div>
+      </div>
+
+      <!-- Analysis Breakdown (existing feature) -->
+      <div class="features-section">
+        <div class="features-header" id="features-toggle">
+          <span>Analysis Breakdown</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div id="features-list" class="features-list hidden">
+          <!-- Populated dynamically via popup.js -->
+        </div>
+      </div>
+
+      <button id="report-btn" class="secondary-btn">Report False Positive</button>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

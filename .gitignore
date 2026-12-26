@@ -1,0 +1,54 @@
+# ---------- Python ----------
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+
+# ---------- ML Models & Data ----------
+ml/models/
+ml/data/
+data/*.db*
+data/*.sqlite*
+*.joblib
+*.pkl
+
+# ---------- IDE / Editor ----------
+.gemini/
+.qodo/
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ---------- OS ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- Node (dashboard) ----------
+node_modules/
+package-lock.json
+
+# ---------- Environment ----------
+.env
+.env.local
+.env.*.local
+venv/
+.venv/
+
+# ---------- Logs ----------
+*.log
+logs/
+
+# ---------- Generated docs (keep source .md) ----------
+*.docx
+
+# ---------- Misc ----------
+*.bak
+*.tmp

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishGuard — Threat Dashboard</title>
+    <meta name="description" content="Real-time phishing detection monitoring dashboard. Track threats, analyze URLs, and monitor system health.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <!-- ═══ Navigation ═══ -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-brand">
+            <div class="shield-icon" id="shield-icon">
+                <i data-lucide="shield-check"></i>
+            </div>
+            <div class="brand-text">
+                <h1>PhishGuard</h1>
+                <span class="brand-subtitle">Threat Intelligence Dashboard</span>
+            </div>
+        </div>
+        <div class="nav-center">
+            <div class="quick-scan" id="quick-scan">
+                <i data-lucide="search" class="scan-icon"></i>
+                <input type="text" id="scan-input" placeholder="Paste a URL to scan instantly…" autocomplete="off">
+                <button id="scan-btn" title="Scan URL">
+                    <i data-lucide="arrow-right"></i>
+                </button>
+            </div>
+        </div>
+        <div class="nav-right">
+            <div class="status-indicator" id="api-status">
+                <span class="status-dot"></span>
+                <span class="status-text">Connecting…</span>
+            </div>
+            <button class="icon-btn" id="refresh-btn" title="Refresh data">
+                <i data-lucide="refresh-cw"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ═══ Scan Result Popup ═══ -->
+    <div class="scan-result-overlay" id="scan-result-overlay" style="display: none;">
+        <div class="scan-result-card" id="scan-result-card">
+            <button class="close-btn" id="close-scan-result">
+                <i data-lucide="x"></i>
+            </button>
+            <div class="scan-result-header" id="scan-result-header">
+                <div class="result-icon" id="result-icon"></div>
+                <div class="result-verdict" id="result-verdict">—</div>
+                <div class="result-confidence" id="result-confidence">—</div>
+            </div>
+            <div class="result-url" id="result-url">—</div>
+            <div class="result-details" id="result-details"></div>
+            <div class="result-meta" id="result-meta"></div>
+        </div>
+    </div>
+
+    <!-- ═══ Main Content ═══ -->
+    <main class="dashboard">
+        <!-- Stats Row -->
+        <section class="stats-grid" id="stats-grid">
+            <div class="stat-card" data-accent="purple" id="stat-total">
+                <div class="stat-icon"><i data-lucide="scan-line"></i></div>
+                <div class="stat-content">
+                    <div class="stat-value" id="stat-total-value">—</div>
+                    <div class="stat-label">Total Scans</div>
+                </div>
+                <div class="stat-sub" id="stat-total-sub">today: —</div>
+            </div>
+            <div class="stat-card" data-accent="red" id="stat-phishing">
+                <div class="stat-icon"><i data-lucide="shield-alert"></i></div>
+                <div class="stat-content">
+                    <div class="stat-value" id="stat-phishing-value">—</div>
+                    <div class="stat-label">Threats Blocked</div>
+                </div>
+                <div class="stat-sub" id="stat-phishing-sub">today: —</div>
+            </div>
+            <div class="stat-card" data-accent="green" id="stat-safe">
+                <div class="stat-icon"><i data-lucide="shield-check"></i></div>
+                <div class="stat-content">
+                    <div class="stat-value" id="stat-safe-value">—</div>
+                    <div class="stat-label">Safe URLs</div>
+                </div>
+                <div class="stat-sub" id="stat-safe-sub">—</div>
+            </div>
+            <div class="stat-card" data-accent="cyan" id="stat-performance">
+                <div class="stat-icon"><i data-lucide="zap"></i></div>
+                <div class="stat-content">
+                    <div class="stat-value" id="stat-perf-value">—</div>
+                    <div class="stat-label">Avg Response</div>
+                </div>
+                <div class="stat-sub" id="stat-perf-sub">target: &lt;200ms</div>
+            </div>
+        </section>
+
+        <!-- Charts Row -->
+        <section class="charts-grid">
+            <div class="chart-card chart-wide" id="timeline-card">
+                <div class="card-header">
+                    <h2><i data-lucide="trending-up"></i> Scan Activity</h2>
+                    <div class="card-controls">
+                        <button class="chip active" data-days="7">7d</button>
+                        <button class="chip" data-days="14">14d</button>
+                        <button class="chip" data-days="30">30d</button>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="timeline-chart"></canvas>
+                </div>
+            </div>
+            <div class="chart-card chart-narrow" id="verdict-card">
+                <div class="card-header">
+                    <h2><i data-lucide="pie-chart"></i> Verdict Breakdown</h2>
+                </div>
+                <div class="chart-container doughnut-container">
+                    <canvas id="verdict-chart"></canvas>
+                </div>
+                <div class="verdict-legend" id="verdict-legend"></div>
+            </div>
+        </section>
+
+        <!-- Bottom Row -->
+        <section class="bottom-grid">
+            <div class="table-card" id="recent-card">
+                <div class="card-header">
+                    <h2><i data-lucide="list"></i> Recent Scans</h2>
+                    <button class="chip" id="load-more-btn">Load More</button>
+                </div>
+                <div class="table-wrapper">
+                    <table id="recent-table">
+                        <thead>
+                            <tr>
+                                <th>URL</th>
+                                <th>Verdict</th>
+                                <th>Confidence</th>
+                                <th>Tier</th>
+                                <th>Time</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recent-tbody">
+                            <tr class="placeholder-row"><td colspan="5">Loading…</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="side-card" id="top-domains-card">
+                <div class="card-header">
+                    <h2><i data-lucide="globe"></i> Top Scanned</h2>
+                </div>
+                <div class="domain-list" id="domain-list">
+                    <div class="placeholder-row">Loading…</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quarantine & Review Section -->
+        <section class="full-width-grid" id="quarantine-section">
+            <div class="table-card" id="quarantine-card">
+                <div class="card-header">
+                    <h2><i data-lucide="shield-off"></i> Quarantine & Review</h2>
+                    <div class="header-badges">
+                        <span class="badge badge-warning" id="quarantine-count">0 Pending</span>
+                    </div>
+                </div>
+                <div class="table-wrapper">
+                    <table id="quarantine-table">
+                        <thead>
+                            <tr>
+                                <th>URL</th>
+                                <th>User Claim</th>
+                                <th>System Verdict</th>
+                                <th>Status</th>
+                                <th>Date Submitted</th>
+                            </tr>
+                        </thead>
+                        <tbody id="quarantine-tbody">
+                            <tr class="placeholder-row"><td colspan="5">Loading reports…</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

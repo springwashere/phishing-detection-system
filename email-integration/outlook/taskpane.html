@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PhishGuard Outlook</title>
+    <!-- Microsoft Office JavaScript Core API wrapper -->
+    <script type="text/javascript" src="https://appsforoffice.microsoft.com/lib/1.1/hosted/office.js"></script>
+    <link rel="stylesheet" type="text/css" href="taskpane.css" />
+</head>
+
+<body>
+
+    <!-- Header (matches extension popup header) -->
+    <div class="header">
+        <div class="header-logo">
+            <span class="shield-icon">🛡️</span>
+            <span>Security Analysis</span>
+        </div>
+        <span class="header-badge">Email</span>
+    </div>
+
+    <div class="main-content">
+
+        <!-- Loading state (matches extension spinner) -->
+        <div id="loading-panel" class="loading-panel">
+            <div class="spinner"></div>
+            <p>Scanning email contents...</p>
+        </div>
+
+        <!-- Result panel (matches extension result layout) -->
+        <div id="result-panel" class="result-panel hidden">
+
+            <!-- Verdict value (large text) -->
+            <div id="verdict-value" class="verdict-value">Analyzing...</div>
+
+            <!-- Tier badge pill -->
+            <div class="badge-container">
+                <span id="tier-badge" class="badge safe">SAFE</span>
+            </div>
+
+            <!-- Confidence bar -->
+            <div class="confidence-container">
+                <div class="confidence-label">
+                    <span>Confidence</span>
+                    <span id="confidence-pct">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div id="confidence-fill" class="progress-fill"></div>
+                </div>
+            </div>
+
+            <!-- Error message -->
+            <div id="error-msg" class="error-text hidden"></div>
+
+            <!-- Intention and Explanation -->
+            <div id="intention-section" class="section-panel hidden" style="margin-top: 10px;">
+                <div style="font-weight: bold; font-size: 14px;" id="intention-value"></div>
+                <div style="font-style: italic; font-size: 13px; margin-top: 4px;" id="explanation-value"></div>
+            </div>
+
+            <!-- Detection Vectors (adversarial tactics + hidden content) -->
+            <div id="indicators-section" class="section-panel hidden">
+                <div class="section-header">
+                    <span>Detection Vectors</span>
+                    <span id="indicators-count" class="count-badge">0</span>
+                </div>
+                <div id="indicators-body" class="section-body">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+
+            <!-- Link Analysis (auto-scanned URL verdicts) -->
+            <div id="url-section" class="section-panel hidden">
+                <div class="section-header">
+                    <span id="url-section-title">Link Analysis</span>
+                    <span id="url-count" class="count-badge">0</span>
+                </div>
+                <div id="url-body" class="section-body">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+
+            <!-- Action buttons row (matches extension action-buttons) -->
+            <div class="action-buttons">
+                <button id="explainBtn" class="action-btn" title="Explain Verdict">💡 Explain Why</button>
+                <button id="reportBtn" class="action-btn" title="Report incorrect verdict">📝 Report</button>
+            </div>
+
+            <!-- Explain panel -->
+            <div id="explain-panel" class="hidden"
+                style="margin-top: 10px; padding: 10px; background-color: var(--surface-bg); border-radius: 8px; border: 1px solid var(--border-color); font-size: 13px; color: var(--text-color);">
+                <div style="font-weight: 600; margin-bottom: 8px;">Analysis Explanation</div>
+                <div id="explain-content"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        PhishGuard &middot; Email Security
+    </div>
+
+    <script type="text/javascript" src="taskpane.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,57 @@
+# === Core ML ===
+scikit-learn==1.8.0
+xgboost==3.2.0
+pandas==2.3.1
+numpy==2.3.2
+shap==0.51.0
+joblib==1.5.3
+
+# === Deep Learning ===
+torch==2.11.0
+transformers==5.5.4
+datasets==3.6.0
+torch-geometric==2.7.0
+torchvision==0.26.0
+sentence-transformers==5.4.1
+
+# === NLP ===
+# nltk  # Not currently used in core pipeline
+
+# === Attachment Analysis ===
+# PyMuPDF  # fitz — PDF analysis
+pdfplumber==0.11.6
+# pytesseract  # Requires system-level Tesseract OCR install
+pillow==12.1.1
+# pyzbar  # Requires system-level zbar install
+python-docx==1.2.0
+openpyxl==3.1.5
+# oletools  # Windows-specific Office macro analysis
+# python-magic  # Requires system-level libmagic
+# extract-msg  # Outlook .msg parsing
+# rarfile  # Requires system-level unrar
+
+# === Hidden Content Detection ===
+beautifulsoup4==4.13.4
+lxml==6.0.2
+
+# === Backend ===
+fastapi==0.135.1
+uvicorn==0.41.0
+python-whois==0.9.6
+dnspython==2.7.1
+websockets==14.2
+aiosqlite==0.22.1
+playwright==1.58.0
+httpx==0.28.1
+python-multipart==0.0.22
+slowapi==0.1.9
+asyncpg==0.31.0
+
+# === Threat Intelligence & Sandbox ===
+pymisp==2.5.33.1
+OTXv2==1.5.12
+pybloom-live==4.0.0
+apscheduler==3.11.2
+
+# === Testing ===
+requests==2.33.0
